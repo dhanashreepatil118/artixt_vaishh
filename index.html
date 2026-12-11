@@ -647,7 +647,7 @@
             border-top: 1px solid #fde68a;
         }
         /* ===========================
-           WITHOUT-DATABASE CUSTOM FORM
+           WITHOUT-DATABASE CUSTOM FORM & THANK YOU CARD
            =========================== */
         
         .no-db-form-card {
@@ -697,14 +697,13 @@
         }
         
         .btn-send-email {
-            flex: 1;
-            min-width: 150px;
-            padding: 11px 16px;
+            width: 100%;
+            padding: 12px 18px;
             border: none;
             border-radius: 9px;
             background: linear-gradient(90deg, #ff5a5f 0%, #f59e0b 100%);
             color: #ffffff;
-            font-size: 13.5px;
+            font-size: 14px;
             font-weight: 700;
             cursor: pointer;
             box-shadow: 0 6px 16px rgba(255, 90, 95, 0.25);
@@ -715,7 +714,7 @@
             transform: translateY(-2px);
             filter: brightness(0.96);
         }
-        
+        /* WhatsApp button styling commented out for now:
         .btn-send-whatsapp {
             flex: 1;
             min-width: 150px;
@@ -727,14 +726,8 @@
             font-size: 13.5px;
             font-weight: 700;
             cursor: pointer;
-            box-shadow: 0 6px 16px rgba(22, 163, 74, 0.24);
-            transition: transform 0.2s ease, background-color 0.2s ease;
         }
-        
-        .btn-send-whatsapp:hover {
-            background: #15803d;
-            transform: translateY(-2px);
-        }
+        */
         
         .form-status-box {
             display: none;
@@ -746,18 +739,94 @@
             line-height: 1.5;
         }
         
-        .form-status-box.is-success {
-            display: block;
-            background: #f0fdf4;
-            color: #166534;
-            border: 1.5px solid #86efac;
-        }
-        
         .form-status-box.is-error {
             display: block;
             background: #fff1f2;
             color: #be123c;
             border: 1.5px solid #fda4af;
+        }
+        
+        .thank-you-banner {
+            display: none;
+            text-align: center;
+            padding: 26px 20px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #fff1f2 0%, #fef9c3 55%, #f0fdfa 100%);
+            border: 2px solid #f59e0b;
+            box-shadow: 0 12px 28px rgba(245, 158, 11, 0.16);
+            animation: thankYouPop 0.35s ease;
+        }
+        
+        .thank-you-banner.is-visible {
+            display: block;
+        }
+        
+        @keyframes thankYouPop {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .thank-you-badge {
+            width: 58px;
+            height: 58px;
+            line-height: 58px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            background: linear-gradient(90deg, #ff5a5f 0%, #f59e0b 100%);
+            color: #ffffff;
+            font-size: 26px;
+            box-shadow: 0 8px 20px rgba(255, 90, 95, 0.3);
+        }
+        
+        .thank-you-banner h5 {
+            margin: 0 0 8px;
+            font-size: 22px;
+            font-weight: 800;
+            color: #1e1b4b;
+        }
+        
+        .thank-you-banner p {
+            margin: 0 auto 14px;
+            max-width: 440px;
+            font-size: 14px;
+            color: var(--studio-ink);
+            line-height: 1.6;
+        }
+        
+        .thank-you-summary {
+            display: inline-block;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid #fde68a;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 13px;
+            color: #334155;
+            margin-bottom: 16px;
+        }
+        
+        .btn-send-another {
+            display: inline-block;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 999px;
+            background: #1e1b4b;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        
+        .btn-send-another:hover {
+            background: var(--coral);
+            transform: translateY(-2px);
         }
         
         .copy {
@@ -1376,7 +1445,7 @@
             <div class="col-lg-6 col-md-6 col-sm-6 contact-w3-agile2" data-aos="flip-left">
                 <div class="contact-agileits">
                     <h4>Custom Sketch Order Form</h4>
-                    <p class="contact-agile2">No database required — send directly via Email or WhatsApp</p>
+                    <!-- <p class="contact-agile2">No database required — inquiry goes directly to email</p> -->
                     <div class="no-db-form-card">
                         <form id="customSketchForm" novalidate>
                             <div class="form-group">
@@ -1384,7 +1453,7 @@
                                 <input type="text" class="form-control" id="clientName" name="name" placeholder="Enter your full name" required>
                             </div>
                             <div class="form-group">
-                                <label for="clientPhone">Phone / WhatsApp Number *</label>
+                                <label for="clientPhone">Phone Number *</label>
                                 <input type="tel" class="form-control" id="clientPhone" name="phone" placeholder="e.g. +91 98765 43210" required>
                             </div>
                             <div class="form-group">
@@ -1415,13 +1484,27 @@
                                 <button type="submit" class="btn-send-email" id="sendEmailBtn">
                                     <i class="fa fa-envelope"></i> Send Inquiry
                                 </button>
+                                <!-- WhatsApp button commented out:
                                 <button type="button" class="btn-send-whatsapp" id="sendWhatsAppBtn">
                                     <i class="fa fa-whatsapp"></i> Send on WhatsApp
                                 </button>
+                                -->
                             </div>
 
                             <div class="form-status-box" id="formStatusBox" role="alert"></div>
                         </form>
+
+                        <div class="thank-you-banner" id="thankYouBanner" role="status" aria-live="polite">
+                            <div class="thank-you-badge"><i class="fa fa-check" aria-hidden="true"></i></div>
+                            <h5>Thank You, <span id="thankYouName">Friend</span>!</h5>
+                            <p>Your custom sketch inquiry has been received and sent directly to email. Vaishu Artist will get back to you soon with love &amp; fine art details!</p>
+                            <div class="thank-you-summary" id="thankYouSummary"></div>
+                            <div>
+                                <button type="button" class="btn-send-another" id="sendAnotherBtn">
+                                    <i class="fa fa-pencil"></i> Send Another Inquiry
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1441,7 +1524,7 @@
                         </li>
                     </ul>
                 </div>
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3074.7905052320443!2d-77.84987248482734!3d39.586871613613056!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c9f6a80ccf0661%3A0x7210426c67abc40!2sVirginia+Welcome+Center%2FSafety+Rest+Area!5e0!3m2!1sen!2sin!4v1485760915662"></iframe>
+                <!-- <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3074.7905052320443!2d-77.84987248482734!3d39.586871613613056!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c9f6a80ccf0661%3A0x7210426c67abc40!2sVirginia+Welcome+Center%2FSafety+Rest+Area!5e0!3m2!1sen!2sin!4v1485760915662"></iframe> -->
             </div>
             <div class="clearfix"></div>
         </div>
@@ -1463,10 +1546,9 @@
     <script type="text/javascript" src="js/easing.js"></script>
     <script type="text/javascript">
         jQuery(document).ready(function($) {
-            // Optional: Add your free Web3Forms access key to receive direct emails without a database
-            var WEB3FORMS_ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
-            // Optional: Add WhatsApp number with country code (digits only, e.g. "919876543210")
-            var WHATSAPP_NUMBER = "YOUR_WHATSAPP_NUMBER";
+            var WEB3FORMS_ACCESS_KEY = "421c6bb1-fe47-44d9-aa21-36dddb084a56";
+            // WhatsApp number commented out for now:
+            // var WHATSAPP_NUMBER = "YOUR_WHATSAPP_NUMBER";
 
             $(".scroll").click(function(event) {
                 var target = $(this.hash);
@@ -1478,9 +1560,16 @@
                 }
             });
 
-            // Gallery "Order" button pre-fills reference note and scrolls to form
+            function showFormCardForNewInquiry() {
+                $("#thankYouBanner").removeClass("is-visible");
+                $("#formStatusBox").hide().removeClass("is-success is-error").html("");
+                $("#customSketchForm").show();
+            }
+
+            // Gallery "Order" button pre-fills reference note, opens form if Thank You was shown, and scrolls
             $("#gallery").on("click", ".order-sketch-trigger", function(e) {
                 e.preventDefault();
+                showFormCardForNewInquiry();
                 var sketchRef = $(this).data("sketch") || "";
                 if (sketchRef) {
                     $("#sketchNotes").val("Interested in ordering a sketch similar to: " + sketchRef + ". ");
@@ -1492,7 +1581,7 @@
                 });
             });
 
-            // Without-Database Form Validation & Submission Handlers
+            // Without-Database Email Form Handler (Web3Forms) + Thank You Card
             function getFormValues() {
                 return {
                     name: $.trim($("#clientName").val()),
@@ -1503,56 +1592,73 @@
                 };
             }
 
-            function showFormStatus(type, htmlMsg) {
+            function showFormError(htmlMsg) {
                 var $box = $("#formStatusBox");
-                $box.removeClass("is-success is-error").addClass(type === "success" ? "is-success" : "is-error").html(htmlMsg).show();
+                $box.removeClass("is-success").addClass("is-error").html(htmlMsg).show();
             }
 
             function validateOrderForm(data) {
                 if (!data.name || !data.phone || !data.notes) {
-                    showFormStatus("error", "Please fill in your Name, Phone/WhatsApp Number, and Sketch Details.");
+                    showFormError("Please fill in your Name, Phone Number, and Sketch Details.");
                     return false;
                 }
                 return true;
             }
+
+            function showThankYouMessage(data) {
+                $("#thankYouName").text(data.name);
+                $("#thankYouSummary").html(
+                    "<strong>Sketch:</strong> " + data.sketchType + " (" + data.size + ")<br>" +
+                    "<strong>Phone:</strong> " + data.phone
+                );
+                $("#formStatusBox").hide();
+                $("#customSketchForm").hide();
+                $("#thankYouBanner").addClass("is-visible");
+            }
+
+            $("#sendAnotherBtn").on("click", function() {
+                showFormCardForNewInquiry();
+                $("#clientName").focus();
+            });
 
             $("#customSketchForm").on("submit", function(e) {
                 e.preventDefault();
                 var data = getFormValues();
                 if (!validateOrderForm(data)) return;
 
-                if (WEB3FORMS_ACCESS_KEY && WEB3FORMS_ACCESS_KEY !== "YOUR_WEB3FORMS_ACCESS_KEY") {
-                    var $btn = $("#sendEmailBtn").prop("disabled", true).text("Sending...");
-                    $.ajax({
-                        url: "https://api.web3forms.com/submit",
-                        method: "POST",
-                        data: {
-                            access_key: WEB3FORMS_ACCESS_KEY,
-                            subject: "New Custom Sketch Inquiry - Vaishu Artist",
-                            from_name: data.name,
-                            name: data.name,
-                            phone: data.phone,
-                            sketch_type: data.sketchType,
-                            paper_size: data.size,
-                            message: data.notes
-                        },
-                        success: function() {
-                            showFormStatus("success", "Thank you, <strong>" + data.name + "</strong>! Your sketch inquiry has been sent without using any database.");
+                var $btn = $("#sendEmailBtn").prop("disabled", true).text("Sending...");
+                $.ajax({
+                    url: "https://api.web3forms.com/submit",
+                    method: "POST",
+                    dataType: "json",
+                    data: {
+                        access_key: WEB3FORMS_ACCESS_KEY,
+                        subject: "New Custom Sketch Inquiry - Vaishu Artist",
+                        from_name: data.name,
+                        name: data.name,
+                        phone: data.phone,
+                        sketch_type: data.sketchType,
+                        paper_size: data.size,
+                        message: data.notes
+                    },
+                    success: function(res) {
+                        if (res && res.success) {
                             $("#customSketchForm")[0].reset();
-                        },
-                        error: function() {
-                            showFormStatus("error", "Could not send right now. Please try 'Send on WhatsApp' or email Vaishnavihivarkar44@gmail.com.");
-                        },
-                        complete: function() {
-                            $btn.prop("disabled", false).html('<i class="fa fa-envelope"></i> Send Inquiry');
+                            showThankYouMessage(data);
+                        } else {
+                            showFormError((res && res.message) ? res.message : "Could not send inquiry. Please try again.");
                         }
-                    });
-                } else {
-                    var summary = "Name: " + data.name + " | Phone: " + data.phone + " | Type: " + data.sketchType + " (" + data.size + ") | Notes: " + data.notes;
-                    showFormStatus("success", "Inquiry ready (no database used)! Add your Web3Forms key in code to receive direct emails, or click <strong>Send on WhatsApp</strong>.<br><small>" + summary + "</small>");
-                }
+                    },
+                    error: function() {
+                        showFormError("Network or server error while sending inquiry. Please try again or email Vaishnavihivarkar44@gmail.com.");
+                    },
+                    complete: function() {
+                        $btn.prop("disabled", false).html('<i class="fa fa-envelope"></i> Send Inquiry');
+                    }
+                });
             });
 
+            /* WhatsApp handler commented out for now:
             $("#sendWhatsAppBtn").on("click", function() {
                 var data = getFormValues();
                 if (!validateOrderForm(data)) return;
@@ -1565,13 +1671,13 @@
                     "*Details:* " + encodeURIComponent(data.notes);
 
                 var cleanNum = (WHATSAPP_NUMBER || "").replace(/\D/g, "");
-                var waUrl = cleanNum ?
-                    "https://wa.me/" + cleanNum + "?text=" + text :
-                    "https://wa.me/?text=" + text;
+                var waUrl = cleanNum
+                    ? "https://wa.me/" + cleanNum + "?text=" + text
+                    : "https://wa.me/?text=" + text;
 
-                showFormStatus("success", "Opening WhatsApp with your pre-filled inquiry details...");
                 window.open(waUrl, "_blank", "noopener,noreferrer");
             });
+            */
 
             // Interactive Gallery Filtering + Count + Search
             var currentCategory = "all";
@@ -1692,6 +1798,7 @@
 
             $("#lightboxOrderBtn").on("click", function(e) {
                 e.preventDefault();
+                showFormCardForNewInquiry();
                 var currentTitle = $("#lightboxTitle").text();
                 if (currentTitle) {
                     $("#sketchNotes").val("Interested in ordering a sketch similar to: " + currentTitle + ". ");
